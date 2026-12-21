@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://ipattis--karpathy-labs-experiments.us-east.modal.run">
+  <meta name="referrer" content="no-referrer">
+  <script defer src="./hosted.js?v=6e8c4e054143" data-api="https://ipattis--karpathy-labs-experiments.us-east.modal.run"></script>
+  <title>Karpathy Labs</title>
+  <meta name="theme-color" content="#132e29">
+  <link rel="icon" href="./mark.svg?v=6e8c4e054143" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=6e8c4e054143">
+  <script defer src="./app.js?v=6e8c4e054143"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to experiment</a>
+  <div id="shade" hidden></div>
+  <aside id="rail" aria-label="Course navigation">
+    <div class="brand">
+      <img src="./mark.svg?v=6e8c4e054143" alt="" width="36" height="36">
+      <span>Karpathy <b>Labs</b></span>
+      <button class="icon mobile" id="close-menu" aria-label="Close lab menu" data-icon="close"></button>
+    </div>
+    <div class="progress">
+      <div class="row between"><span>Your progress</span><span id="count"></span></div>
+      <div id="segments" aria-hidden="true"></div>
+    </div>
+    <nav id="labs" aria-label="All labs"></nav>
+    <div class="rail-end">
+      <a class="plain capstone-link" href="./capstone.html" target="_blank" rel="noopener"><span data-icon="target"></span>Observatory capstone<span data-icon="external"></span></a>
+      <button class="plain" id="how"><span data-icon="help"></span>How to use the labs</button>
+    </div>
+  </aside>
+  <main>
+    <div class="topline">
+      <button class="icon mobile" id="open-menu" data-icon="menu" aria-label="Open lab menu" aria-controls="rail" aria-expanded="false"></button>
+      <div class="row crumb" id="crumb"></div>
+      <a id="github" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span><span>Repository</span><span data-icon="external"></span></a>
+      <div class="row page-arrows" id="page-arrows"></div>
+    </div>
+    <div class="page">
+      <header id="intro"></header>
+      <div class="tabs-bar">
+        <nav class="row tabs" aria-label="Lab views">
+          <button data-view="experiment"><span data-icon="flask"></span>Experiment</button>
+          <button data-view="walkthrough"><span data-icon="book"></span>Walkthrough</button>
+          <button data-view="code"><span data-icon="code"></span>Code</button>
+        </nav>
+        <div class="row tools" id="tools"></div>
+      </div>
+      <div id="workspace" tabindex="-1"><p class="waiting" role="status">Opening your lab…</p></div>
+      <footer id="footer"></footer>
+    </div>
+  </main>
+  <dialog id="help">
+    <div class="row between"><h2>Working through the labs</h2><button class="icon" data-icon="close" id="dismiss" aria-label="Close help"></button></div>
+    <p id="how-runs">Each experiment starts with one local run. Open the walkthrough for a guided explanation, or jump straight to the controls.</p>
+    <ol>
+      <li><strong>Predict a change.</strong> Pin a result, adjust a single input and run again with <kbd>⌘</kbd> + <kbd>Enter</kbd> or <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Presets run immediately.</li>
+      <li><strong>Complete the challenge.</strong> A successful run ticks the first box. Answer the question in the walkthrough to finish the lab. You can visit the labs in any order.</li>
+      <li id="how-code"><strong>Customise the code.</strong> The Code view shows the files on disk. Edit them in your editor and run again. Refresh the page to pick up changed field definitions.</li>
+      <li><strong>Keep a record.</strong> Choose Save preset to name your inputs or Export to replay a run in the terminal. Your presets, notes and progress stay in this browser at this address. Pins and unsaved inputs last until you reload.</li>
+    </ol>
+    <p class="small" id="how-privacy">The labs use local data and compute. Repository and original source links open GitHub. Use fictional examples and keep secrets out of notes, presets and exports.</p>
+    <button class="primary" id="got-it">Back to the lab</button>
+  </dialog>
+  <dialog id="preset-dialog" aria-labelledby="preset-title">
+    <div class="row between"><h2 id="preset-title">Save preset</h2>
+      <button type="button" class="icon" id="preset-close" data-icon="close" aria-label="Close presets"></button>
+    </div>
+    <p>Save the current inputs for this lab in your browser. Choose the name in the Preset menu to run them again.</p>
+    <form id="preset-form">
+      <div class="field">
+        <label for="preset-name">Preset name</label>
+        <input type="text" id="preset-name" maxlength="45" autocomplete="off" required placeholder="Give this experiment a name">
+      </div>
+      <div class="row preset-actions">
+        <button type="button" class="secondary" id="preset-cancel">Cancel</button>
+        <button type="submit" class="primary">Save inputs</button>
+      </div>
+    </form>
+    <div id="my-presets" aria-label="Saved presets" hidden></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

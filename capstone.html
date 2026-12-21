@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://ipattis--karpathy-labs-experiments.us-east.modal.run">
+  <meta name="referrer" content="no-referrer">
+  <script defer src="./hosted.js?v=6e8c4e054143" data-api="https://ipattis--karpathy-labs-experiments.us-east.modal.run"></script>
+  <title>Observatory capstone — Karpathy Labs</title>
+  <meta name="theme-color" content="#132e29">
+  <link rel="icon" href="./mark.svg?v=6e8c4e054143" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=6e8c4e054143">
+  <link rel="stylesheet" href="./capstone.css?v=6e8c4e054143">
+  <script defer src="./capstone.js?v=6e8c4e054143"></script>
+</head>
+<body>
+  <nav aria-label="Karpathy Labs"><div class="row between">
+    <a class="brand" href="./"><img src="./mark.svg?v=6e8c4e054143" width="34" height="34" alt=""><span>Karpathy <b>Labs</b></span></a>
+    <a href="./" class="secondary">← All labs</a>
+  </div></nav>
+  <main>
+    <header id="intro">
+      <div class="eyebrow"><i></i>Observatory capstone · Labs 09–14</div>
+      <h1>Can this group visit?</h1>
+      <p>Pick a visitor’s question or write your own. Predict how far the assistant will get before it has enough evidence to answer.</p>
+    </header>
+    <div class="layout">
+      <div class="requests">
+        <form class="panel" id="visit">
+          <h2><label for="message">Visitor request</label></h2>
+          <textarea id="message" rows="4" maxlength="260" required aria-describedby="format" placeholder="I need 2 tickets for the Sunday solar tour."></textarea>
+          <p class="small" id="format">Try Saturday or Sunday, dome or solar, and a number from 1 to 20 followed by “tickets”.</p>
+          <button class="primary" type="submit" id="submit" disabled>Check request</button>
+          <p class="small privacy">Fictional inventory · No booking is made</p>
+        </form>
+        <section class="panel" id="practice">
+          <div class="row between"><h2>Practice questions</h2><span id="score" class="small"></span></div>
+          <div id="cases"></div>
+          <p class="small">DeepEval checks the decision for each example. Use the evidence to judge a custom request.</p>
+        </section>
+      </div>
+      <div class="analysis">
+        <div class="error" id="error" role="alert" hidden></div>
+        <section class="readout" id="result" tabindex="-1" aria-live="polite">
+          <div class="row between">
+            <strong id="decision">Before you run</strong>
+            <span id="elapsed"></span>
+          </div>
+          <h2 id="reply">Which step will decide the answer?</h2>
+          <p id="checked">An unclear request can stop before the model runs. A missing show can stop before the seat check.</p>
+          <div id="metric" hidden></div>
+        </section>
+        <section class="panel" id="path">
+          <div class="row between"><h2>Request trace</h2><a class="plain" href="./#phoenix">14 · Phoenix ↗</a></div>
+          <ol>
+            <li>
+              <div class="row between"><a href="./#openai-cookbook">Extract the ticket ↗</a><span></span></div>
+              <p>Qwen fills the schema. Check the fields against the visitor’s words.</p>
+            </li>
+            <li>
+              <div class="row between"><a href="./#rag-from-scratch">Find the show ↗</a><span></span></div>
+              <p>Look for one passage that names both the day and the event.</p>
+            </li>
+            <li>
+              <div class="row between"><a href="./#mcp-for-beginners">Check remaining seats ↗</a><span></span></div>
+              <p>Call the MCP tool and compare the seat count with the group size.</p>
+            </li>
+          </ol>
+          <p class="small">The visit time includes the child steps above. Steps marked “Skipped” made no model, retrieval or tool call.</p>
+          <details id="raw" hidden><summary>Inspect the JSON result</summary><pre></pre></details>
+        </section>
+        <section class="panel" id="extend">
+          <h2>Change one thing</h2>
+          <p>Try the Saturday dome show with two tickets, then three. Which part of the trace should stay the same?</p>
+          <p>In a local copy of <code>capstone.py</code>, add a request and its expected decision to <code>EXAMPLES</code>. Run this from the project root.</p>
+          <code class="cmd">python3 capstone.py --check</code>
+          <div class="row flex-wrap"><a href="./#GenAI_Agents" class="plain">11 · Graph routing ↗</a>
+          <a href="./#deepeval" class="plain">13 · Evaluation ↗</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

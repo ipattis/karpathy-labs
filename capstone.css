@@ -1,0 +1,71 @@
+/* A single project bringing together the application labs. */
+nav {border-bottom:1px solid var(--line);background:#eff2ed}
+nav>div, main {width:min(1090px,92%);margin:0 auto}
+nav .brand {padding:16px 0;font-size:20px}
+nav .secondary {font-size:13px}
+main {padding-bottom:50px}
+#intro {padding:35px 0 27px}
+#intro p {max-width:78ch}
+.layout {display:grid;grid-template-columns:minmax(294px,37%) minmax(0,1fr);gap:24px;align-items:start}
+.requests,.analysis {display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.panel,#result {padding:24px;min-width:0}
+#visit label {font:inherit;letter-spacing:inherit;color:var(--ink)}
+#visit textarea {margin:14px 0 8px;font-size:15px;line-height:1.55}
+#visit .primary {margin:18px 0 10px;width:100%}
+.privacy {text-align:center;font-size:12px}
+#cases {display:grid;gap:8px;margin:16px 0}
+#cases button {display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:10px;text-align:left;line-height:1.45;font-size:13px;color:#384f44;overflow-wrap:anywhere}
+#cases button:hover {border-color:#7b9b86}
+#cases [aria-pressed="true"] {border-color:#468468;background:#f0f8ed;color:#19452d}
+#cases span {display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:6px;background:#edf0e9;color:#365d47;font:12px var(--mono)}
+#cases .pass {background:#c8eab2;color:#24552a;font-size:16px}
+#cases .miss {background:#ffe3d9;color:#903309;font-size:17px}
+#result {scroll-margin:14px;overflow-wrap:anywhere;padding:27px 28px}
+#result:focus {outline:none}
+#result strong,#elapsed {color:var(--mint);font:600 12.5px var(--mono);text-transform:uppercase;letter-spacing:.6px}
+#elapsed {font-weight:400;color:#cadfd2;text-transform:none}
+#result h2 {margin:15px 0 8px;font-size:clamp(22px,2.05vw,29px);line-height:1.24;letter-spacing:-.7px;font-weight:560}
+#checked {font-size:14px;color:#ccdfd4;line-height:1.6}
+#metric {margin-top:17px;padding-top:14px;border-top:1px solid #ffffff26;color:#cff9b2;font-size:13px}
+#path ol {counter-reset:step;list-style:none;padding:4px 0 0}
+#path li {position:relative;padding:17px 0 20px 44px;font-size:14px;line-height:1.55;counter-increment:step}
+#path li::before {content:counter(step);position:absolute;inset:15px auto auto 0;display:grid;place-items:center;width:29px;height:29px;
+  color:#336342;background:#edf4e9;font:500 13px var(--mono);border-radius:50%}
+#path li:not(:last-child)::after {content:"";position:absolute;inset:49px auto -10px 14px;border-left:1px dashed #b7caba}
+#path li.ran::before {background:#25583e;color:#e0ffbb}
+#path li.skipped::before {background:#f2f2ef;color:#68776e}
+#path li a {font-weight:570;letter-spacing:-.2px}
+#path li a:hover {text-decoration:underline;text-underline-offset:4px;color:var(--green)}
+#path li p {color:#51665b;margin-top:4px;overflow-wrap:anywhere}
+#path li span {font:12px var(--mono);color:#37674e;flex:none}
+#path .skipped span {color:#68776e}
+#path>p {border-top:1px solid var(--line);padding-top:14px}
+#path details {margin-top:13px}
+#path summary {color:var(--green);font-size:13px;font-weight:540}
+#path pre {background:var(--tint);white-space:pre-wrap;padding:14px;border-radius:9px;margin-top:9px;font-size:12px;overflow-wrap:anywhere}
+#extend p {color:#51665b;font-size:14px;margin:12px 0}
+#extend code {font-size:13px}
+#extend .row {gap:18px}
+.cmd {display:block;background:var(--tint);padding:12px;border-radius:7px;margin-bottom:14px;color:var(--green);overflow-wrap:anywhere}
+@media(max-width:800px) {
+  .layout {display:flex;flex-direction:column;align-items:stretch;gap:15px}
+  .analysis,.requests {display:contents}
+  #visit {order:1}
+  #practice {order:2}
+  #error {order:3}
+  #result {order:4}
+  #path {order:5}
+  #extend {order:6}
+  #intro {padding:22px 0}
+  .panel,#result {padding:18px}
+  #path li {padding-left:37px}
+  #path li span {font-size:10.5px}
+  #cases button {font-size:13px;padding:9px 12px}
+  #result[data-request] {order:2}
+  .layout:has(#result[data-request]) #practice {order:5}
+  .layout:has(#result[data-request]) #path {order:4}
+  .layout:has(#result[data-request]) #error {order:1}
+  #visit textarea {font-size:16px}
+  nav .brand {font-size:17px;padding:12px 0}
+  nav .secondary {padding:7px 10px}
+}
